@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Sebuah kejutan interaktif untuk merayakan kelulusan: perjalanan, surat dalam botol, dan perayaan penutup."/>
+<meta name="theme-color" content="#050A18"/>
+<title>Selamat Lulus — Sebuah Kejutan Untukmu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 L30 12 L16 20 L2 12 Z' fill='%23E4C27A'/%3E%3Cpath d='M9 16.5 V22 C9 24 12.5 26 16 26 C19.5 26 23 24 23 22 V16.5' fill='none' stroke='%23E4C27A' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<noscript><div style="position:fixed;inset:0;z-index:300;background:#050A18;color:#F2EEE3;display:grid;place-items:center;text-align:center;padding:2rem;font-family:sans-serif">Kejutan ini butuh JavaScript untuk dibuka.<br>Aktifkan JavaScript lalu muat ulang halaman. ✦</div></noscript>
+
+<div id="aurora" aria-hidden="true"></div>
+
+<div id="gate" role="dialog" aria-modal="true" aria-label="Gerbang kejutan kelulusan">
+  <div class="gate-glow" aria-hidden="true"></div>
+  <div class="gate-inner">
+    <div class="gate-cap" aria-hidden="true">
+      <i class="gorbit g1"><b></b></i><i class="gorbit g2"><b></b></i>
+      <svg viewBox="0 0 120 120" width="100%" aria-hidden="true">
+        <path d="M60 14 L112 38 L60 62 L8 38 Z" fill="#E4C27A"/>
+        <path d="M34 50 V68 C34 79 46 87 60 87 C74 87 86 79 86 68 V50" fill="none" stroke="#E4C27A" stroke-width="5" stroke-linecap="round"/>
+        <line x1="105" y1="40" x2="105" y2="72" stroke="#C89B4B" stroke-width="3"/>
+        <circle cx="105" cy="77" r="5.5" fill="#C89B4B"/>
+        <path d="M105 82 C 99 96, 118 100, 110 116" fill="none" stroke="#C89B4B" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="gate-eyebrow">✦ KHUSUS UNTUKMU, TIDAK UNTUK SEMBARANG ORANG ✦</p>
+    <h1 class="gate-title">Masukkan<br><em style="color:var(--gold);font-weight:420;-webkit-text-fill-color:var(--gold)">Kode Rahasiamu</em></h1>
+    <p class="gate-sub">Ada sesuatu yg sudah menunggumu di balik halaman ini.<br>Sebuah kejutan kecil untuk merayakan perjalanan besarmu.</p>
+    <form id="gateForm" autocomplete="off" novalidate>
+      <div class="pin-field">
+        <input id="pinInput" type="password" inputmode="numeric" enterkeyhint="go" maxlength="8" placeholder="••••" aria-label="Kode rahasia">
+        <button class="btn gold" type="submit">Buka Kejutan</button>
+      </div>
+      <p class="gate-status" id="gateStatus" aria-live="polite">Menunggu kode rahasia…</p>
+      <p class="gate-err" id="gateErr" aria-live="assertive"></p>
+      <button type="button" class="gate-skip" id="skipBtn">Bukan penjaga gerbang? Masuk saja lewat sini →</button>
+    </form>
+    <p class="gate-footnote">Petunjuk: kodenya adalah taun kelulusan di tassel.</p>
+  </div>
+</div>
+
+<div id="progressBar" aria-hidden="true"><span id="progressFill"></span></div>
+<aside id="depthHud" aria-hidden="true">
+  <div class="hud-line"><i id="hudDot"></i></div>
+  <div class="hud-info">
+    <span class="hud-label">Menjelajahi perjalananmu</span>
+    <b id="hudPercent">0%</b>
+    <span class="hud-depth"><b id="hudDepth">0</b> m</span>
+  </div>
+</aside>
+
+<header id="topNav">
+  <a class="brand" href="#permukaan">Sebuah Kejutan <em>untukmu</em></a>
+  <nav class="nav-links" aria-label="Bagian halaman">
+    <a href="#permukaan" class="nav-link is-active">Permukaan</a>
+    <a href="#perjalanan" class="nav-link">Perjalananmu</a>
+    <a href="#surat" class="nav-link">Surat</a>
+    <a href="#perayaan" class="nav-link">Perayaan</a>
+  </nav>
+  <button id="soundBtn" class="sound-btn" aria-pressed="false" aria-label="Nyalakan atau matikan suara latar">
+    <svg class="ico-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    <svg class="ico-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+    <span>Suara</span>
+  </button>
+</header>
+
+<main id="main">
+
+  <section id="permukaan" class="hero">
+    <div class="hero-art">
+      <div class="layer orbits" aria-hidden="true"><i class="orbit o1"><b></b></i><i class="orbit o2"><b></b></i></div>
+      <div class="layer cap">
+        <button class="cap-btn" id="heroCapBtn" type="button" aria-label="Ketuk topi toga untuk merayakan">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M60 14 L112 38 L60 62 L8 38 Z" fill="#E4C27A"/>
+            <path d="M34 50 V68 C34 79 46 87 60 87 C74 87 86 79 86 68 V50" fill="none" stroke="#E4C27A" stroke-width="5" stroke-linecap="round"/>
+            <line x1="105" y1="40" x2="105" y2="72" stroke="#C89B4B" stroke-width="3"/>
+            <circle cx="105" cy="77" r="5.5" fill="#C89B4B"/>
+            <path d="M105 82 C 99 96, 118 100, 110 116" fill="none" stroke="#C89B4B" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <span class="sp s1" aria-hidden="true">✦</span><span class="sp s2" aria-hidden="true">✦</span><span class="sp s3" aria-hidden="true">✦</span><span class="sp s4" aria-hidden="true">✦</span>
+    </div>
+
+    <div class="hero-inner">
+      <p class="eyebrow">✦ Ada pesan yg akhirnya menemukan jalannya kepadamu ✦</p>
+      <h1 class="hero-title">
+        <span class="line">Selamat Lulus</span>
+        <span class="line"><em>Orang Hebat!</em></span>
+      </h1>
+      <p class="hero-sub">Akhirnya sampai juga kaka di titik ini. Perjalanan kaka pasti ga mudah, ada banyak hal yg harus kaka lewati sampai bisa ada di titik ini. Jadi, nikmati dulu momen ini, ya. Ada sedikit cerita, ucapan, dan doa yg mau aku kasih ke kaka di halaman ini. Baca pelan-pelan aja, semoga ada bagian yg bisa bikin kaka tersenyum. </p>
+      <div class="hero-cta">
+        <button class="btn gold" data-scroll="#perjalanan">Mulai Perjalanan
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <button class="btn ghost" id="jumpLetterBtn" data-scroll="#surat">Langsung Buka Surat</button>
+      </div>
+    </div>
+    <button class="scroll-hint" data-scroll="#perjalanan">Scroll buat menyelami ceritanya
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </section>
+
+  <section id="perjalanan">
+    <header class="sec-head rv"><span class="sec-no">01</span><span class="sec-line"></span><span class="sec-label">Perjalananmu</span></header>
+    <h2 class="sec-title rv">Bab-Bab dari <em>Perjalananmu</em></h2>
+    <p class="sec-desc rv">Setiap perjalanan punya ceritanya sendiri. Dari awal yg penuh harapan, hari-hari yg berasa panjang, dan momen ketika semua usaha akhirnya menemukan maknanya.</p>
+
+    <div class="timeline" id="timeline">
+      <div class="tl-line" aria-hidden="true"><i id="tlFill"></i></div>
+
+      <article class="chapter rv rv-ch-l">
+        <span class="ch-dot" aria-hidden="true"></span>
+        <div class="ch-card">
+          <span class="ch-num" aria-hidden="true">01</span>
+          <span class="ch-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+          <p class="ch-tag">Bab 01 — Di mana semuanya dimulai</p>
+          <h3>Sebuah Awal</h3>
+          <p>Tas baru, lingkungan kampus yg masih asing, dan perasaan campur aduk antara penasaran sekaligus takut di hari pertama. Waktu itu, kaka mungkin belum tau bakal sejauh apa langkah kaka membawa kaka. Tapi dari situlah semuanya dimulai.</p>
+        </div>
+      </article>
+
+      <article class="chapter rv rv-ch-r">
+        <span class="ch-dot" aria-hidden="true"></span>
+        <div class="ch-card">
+          <span class="ch-num" aria-hidden="true">02</span>
+          <span class="ch-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+          <p class="ch-tag">Bab 02 — Hari-hari yg menguji</p>
+          <h3>Hari-Hari yg Panjang</h3>
+          <p> Deadline yg makin lama makin mendekat, tugas yg ga ada abisnya, ujian, dan malam-malam panjang yg harus kaka lewati dengan ditemani 2 gelas kopi itu. And sometimes semua capenya berasa berat banget, bahkan mungkin kaka pernah ingin menyerah. Tapi nyatanya, kaka tetap bertahan dan milih buat lanjut melangkah. Dan hari ini, semua usaha itu membawa kaka sampai di sini.</p>
+        </div>
+      </article>
+
+      <article class="chapter rv rv-ch-l">
+        <span class="ch-dot" aria-hidden="true"></span>
+        <div class="ch-card">
+          <span class="ch-num" aria-hidden="true">03</span>
+          <span class="ch-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-8"/><path d="M12 14c0-4.4-3.6-8-9-8 0 4.4 3.6 8 9 8z"/><path d="M12 11c0-3.3 2.7-6 7-6 0 3.3-2.7 6-7 6z"/></svg></span>
+          <p class="ch-tag">Bab 03 — Sunyi, tak terlihat, tak terhentikan</p>
+          <h3>Bertumbuh Tanpa Disadari</h3>
+          <p>Ada banyak hal kecil yg berhasil kaka lewati. Percobaan yg berkali-kali gagal, terus kaka coba lagi sampai akhirnya bisa. Tanpa sadar, dari semua proses itu kaka sudah belajar banyak hal dan jadi lebih baik dari sebelumnya. Karena ternyata, bertumbuh ga harus terlihat oleh orang lain. Kadang, perubahan terbesar justru terjadi tanpa banyak orang yg sadar.</p>
+        </div>
+      </article>
+
+      <article class="chapter rv rv-ch-r">
+        <span class="ch-dot" aria-hidden="true"></span>
+        <div class="ch-card">
+          <span class="ch-num" aria-hidden="true">04</span>
+          <span class="ch-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+          <p class="ch-tag">Bab 04 — Hari kelulusan</p>
+          <h3>Akhirnya Sampai Juga</h3>
+          <p>Sebuah nama dipanggil. Langkah melintasi panggung. Tassel pindah dari kanan ke kiri. Tiba-tiba, semua hari yg berat itu masuk akal. Hari ini, dunia merayakanmu.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="diploma-corner rv">
+      <p class="dc-eyebrow">✦ Sebuah gulungan menunggu untuk dibuka ✦</p>
+      <button class="diploma-btn" id="diplomaBtn" type="button" aria-expanded="false" aria-label="Buka gulungan penghargaan">
+        <span class="diploma-wrap">
+          <span class="diploma-roll" aria-hidden="true">
+            <svg viewBox="0 0 230 74">
+              <rect x="12" y="14" width="206" height="46" rx="23" fill="#F2E8D2"/>
+              <path d="M35 14 A23 23 0 0 0 35 60 M31 22 A15 15 0 0 1 31 52" fill="none" stroke="#D9C9A0" stroke-width="2.5"/>
+              <rect x="158" y="14" width="26" height="46" fill="#C89B4B"/>
+              <path d="M164 60 L158 72 L172 66 L182 71 L178 60 Z" fill="#C89B4B"/>
+              <line x1="60" y1="28" x2="140" y2="28" stroke="#D9C9A0" stroke-width="3" stroke-linecap="round"/>
+              <line x1="60" y1="38" x2="128" y2="38" stroke="#D9C9A0" stroke-width="3" stroke-linecap="round"/>
+              <line x1="60" y1="48" x2="136" y2="48" stroke="#D9C9A0" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="diploma-open">
+            <span class="d-ribbon" aria-hidden="true"></span>
+            <small class="d-given">diberikan kepada</small>
+            <b class="d-name" id="dName">Aisyah Mudjahidah</b>
+            <b class="d-title">CUMLAUDE</b>
+            <i class="d-stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦ ✦ ✦</i>
+            <small class="d-sub">dengan segala penghargaan.</small>
+          </span>
+        </span>
+        <span class="d-hint" aria-hidden="true">ketuk untuk membuka gulungannya</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="surat">
+    <button class="moon" id="moonBtn" type="button" data-speed="8"
+            aria-label="Ketuk untuk mengganti nuansa warna surat (bulan ↔ matahari fajar)"
+            title="Ketuk: ganti nuansa warna surat">
+      <span class="moon-face" aria-hidden="true"></span>
+      <span class="sun-face" aria-hidden="true"></span>
+    </button>
+    <span class="moon-hint" id="moonHint" aria-hidden="true">ketuk aku ✦ ganti nuansa surat</span>
+
+    <header class="sec-head rv"><span class="sec-no">02</span><span class="sec-line"></span><span class="sec-label">Surat</span></header>
+    <h2 class="sec-title rv">Buka Saat kaka <em>Menemukannya</em></h2>
+    <p class="sec-desc rv">Sebuah pesan akhirnya sampai untukmu.</p>
+
+    <div class="bottle-scene rv" id="bottleScene">
+      <div class="bottle-tilt" id="bottleTilt">
+        <div class="bottle-float">
+          <button class="bottle" id="bottleBtn" aria-label="Buka botol dan baca surat di dalamnya">
+            <span class="bottle-glow" aria-hidden="true"></span>
+            <span class="roll" id="roll" aria-hidden="true">
+              <svg width="36" height="160" viewBox="0 0 36 160">
+                <rect x="9" y="12" width="18" height="136" rx="9" fill="#F2E8D2" stroke="#C9A45C" stroke-width="2"/>
+                <ellipse cx="18" cy="14" rx="9" ry="4.5" fill="#EFE4C6" stroke="#C9A45C" stroke-width="2"/>
+                <path d="M18 12.5 a3.6 2.1 0 1 1 -3.6 2.1 a2.1 1.3 0 1 1 3.6 -.9" fill="none" stroke="#B98F49" stroke-width="1.5"/>
+                <line x1="14" y1="26" x2="14" y2="62" stroke="#E2D5B0" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="9" y="70" width="18" height="9" fill="#C9A45C" opacity=".92"/>
+                <line x1="15" y1="88" x2="15" y2="138" stroke="#E2D5B0" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <svg viewBox="0 0 200 340" fill="none" aria-hidden="true">
+              <ellipse cx="100" cy="322" rx="66" ry="10" fill="rgba(0,0,0,.35)"/>
+              <path d="M84 92 C 52 112, 38 150, 38 196 L38 278 C38 312 62 326 100 326 C138 326 162 312 162 278 L162 196 C162 150 148 112 116 92 Z" fill="rgba(214,228,255,.07)" stroke="rgba(222,233,255,.55)" stroke-width="2.5"/>
+              <rect x="84" y="34" width="32" height="62" rx="8" fill="rgba(214,228,255,.07)" stroke="rgba(222,233,255,.55)" stroke-width="2.5"/>
+              <rect x="78" y="24" width="44" height="14" rx="7" stroke="rgba(222,233,255,.55)" stroke-width="2.5"/>
+              <path d="M58 150 C 52 180, 52 220, 56 260" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="100" cy="92" rx="22" ry="5" stroke="rgba(228,194,122,.6)" stroke-width="2"/>
+            </svg>
+            <span class="glass-shine" aria-hidden="true"></span>
+            <span class="cork" id="cork" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <p class="bottle-tap" id="bottleTap">Ketuk botol untuk membuka surat di dalamnya.</p>
+      <button class="btn ghost small" id="reopenBtn" hidden>Baca Suratnya Lagi</button>
+    </div>
+  </section>
+
+  <section id="perayaan">
+    <header class="sec-head rv"><span class="sec-no">03</span><span class="sec-line"></span><span class="sec-label">Perayaan</span></header>
+    <div class="wish-head">
+      <p class="eyebrow rv">SEBELUM KITA KEMBALI KE PERMUKAAN</p>
+      <h2 class="sec-title rv">Satu Langkah Lagi, <em>Kak Ais</em></h2>
+      <p class="sec-desc rv" style="margin-inline:auto">Terima kasih sudah sampai di akhir perjalanan kecil ini. Semoga bab berikutnya membawa cerita yg lebih indah, kesempatan baru, dan banyak alasan untuk tersenyum.</p>
+
+      <button class="wish-star-wrap rv" id="wishStarWrap" type="button"
+              aria-label="Ketuk rasi untuk menambah bintang baru yg ikut mengorbit" title="Ketuk untuk menambah bintang ke rasi">
+        <i class="orbit-ring r1" id="ringA" aria-hidden="true"><b></b></i>
+        <i class="orbit-ring r2" id="ringB" aria-hidden="true"><b></b></i>
+        <svg id="wishStar" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.4 7.4L22 11l-7.6 2.6L12 21l-2.4-7.4L2 11l7.6-2.6L12 1z"/></svg>
+      </button>
+      <p class="wish-text" id="wishText" aria-live="polite"></p>
+      <div class="wish-actions">
+        <button class="btn gold" id="wishBtn">Ayo Rayakan
+          <svg width="15" height="15" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14 L112 38 L60 62 L8 38 Z" fill="currentColor"/><path d="M34 50 V68 C34 79 46 87 60 87 C74 87 86 79 86 68 V50" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><line x1="105" y1="40" x2="105" y2="72" stroke="currentColor" stroke-width="4"/><circle cx="105" cy="77" r="5.5" fill="currentColor"/><path d="M105 82 C 99 96, 118 100, 110 116" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+        </button>
+        <button class="btn ghost" id="floatBackBtn">Kembali ke Permukaan
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </button>
+      </div>
+      <p class="cap-count" aria-live="polite"><b id="capCount">0</b> toga telah terlempar ke langit</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Dibuat dengan sepenuh hati untuk perjalanan barumu.</span>
+  <span>LULUS<span class="st">✦</span>MMXXVI</span>
+</footer>
+
+<div id="letterOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Surat kelulusan" hidden>
+  <div class="lp-sky" aria-hidden="true">
+    <span class="lp-orb lp-orb-moon"></span>
+    <span class="lp-orb lp-orb-sun"></span>
+  </div>
+  <div class="lp-paper" id="lpPaper" data-lenis-prevent>
+    <button class="overlay-close paper-close" id="letterCloseBtn" aria-label="Tutup surat">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <p class="lp-eyebrow">✦ Ditulis untuk momen ini ✦</p>
+    <h3 class="lp-title">Untuk <span id="lpName">Aisyah Mudjahidah</span>,</h3>
+    <div class="lp-body" id="lpBody"></div>
+    <p class="lp-sign">Dengan doa dan harapan terbaik, selalu. <span class="lp-heart">♡</span></p>
+    <p class="lp-from" id="lpFrom" hidden></p>
+    <p class="lp-ps" id="lpPs"></p>
+  </div>
+</div>
+
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<div id="capLayer" aria-hidden="true"></div>
+<div id="burstWord" aria-hidden="true"></div>
+<canvas id="starCanvas" aria-hidden="true"></canvas>
+<div id="cursorHalo" aria-hidden="true"></div>
+<div id="toasts" aria-live="polite"></div>
+<span id="musicChip" class="music-chip" hidden aria-live="polite"></span>
+<div class="grain" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
