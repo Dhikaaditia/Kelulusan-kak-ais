@@ -1,4 +1,3 @@
-
 'use strict';
 
 const CONFIG = {
@@ -22,7 +21,7 @@ const CONFIG = {
   paragraphs: [
     'Selamat atas kelulusan kaka!',
     'Hari ini bukan hanya tentang toga, ijazah, atau foto-foto yg akan disimpan bertahun-tahun. Hari ini adalah tentang semua hal yg sudah kaka lewati untuk sampai di titik ini.',
-    'Tentang hari-hari ketika kaka lelah, tugas yg ga ada ada abisnya, kekhawatiran tentang masa depan, dan usaha-usaha kecil yg ga pernah diketaui orang lain.',
+    'Tentang hari-hari ketika kaka lelah, tugas yg ga ada abisnya, kekhawatiran tentang masa depan, dan usaha-usaha kecil yg ga pernah diketahui orang lain.',
     'Terima kasih sudah bertahan sampai sejauh ini. Semoga kaka juga memberi diri kaka sendiri kesempatan untuk merasa bangga, karena perjalanan ini bukan sesuatu yg mudah.',
     'Setelah hari ini, mungkin akan ada banyak hal baru yg menunggu. Kaka mungkin belum tau semuanya akan berjalan seperti apa, dan itu gpp. Kaka ga harus punya jawabannya sekarang.',
     'Semoga langkah berikutnya membawa kaka bertemu dengan orang-orang baik, kesempatan yg tepat, pengalaman yg berharga, dan kebahagiaan yg belum pernah kaka bayangkan sebelumnya.',
@@ -454,7 +453,7 @@ gateForm.addEventListener('submit',e=>{
     gateStatus.textContent='Segelnya mulai terbuka…'; gateErr.textContent='';
     unlockGate();
   }else{
-    gateErr.textContent='Kode rahasia belum tepat. Coba ingat-ingat taun di tassel, ya.';
+    gateErr.textContent='Kode rahasia belum tepat. Coba ingat-ingat tahun di tassel, ya.';
     gateStatus.textContent='Menunggu kode rahasia…';
     gateForm.classList.remove('shake'); void gateForm.offsetWidth; gateForm.classList.add('shake');
     pinInput.select();
