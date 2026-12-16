@@ -17,7 +17,7 @@ const CONFIG = {
   },
 
   letter: {
-  ps: 'P.S. Boleh dibuka lagi kapan pun kaka butuh semangat. ♡',
+  ps: 'P.S. Boleh dibuka lagi kapan pun kaka butuh semangat.',
   paragraphs: [
     'Selamat atas kelulusan kaka!',
     'Hari ini bukan hanya tentang toga, ijazah, atau foto-foto yg akan disimpan bertahun-tahun. Hari ini adalah tentang semua hal yg sudah kaka lewati untuk sampai di titik ini.',
@@ -585,7 +585,7 @@ let journeyCelebrated=false;
 function celebrateJourneyEnd(){
   if(journeyCelebrated) return;
   journeyCelebrated=true;
-  showWord('SAMPAI DI UJUNG ♡');
+  showWord('SAMPAI DI UJUNG');
   if(!REDUCED){
     confetti.rain(2.2);
     confetti.burst(innerWidth/2,innerHeight*.5,90);
@@ -595,7 +595,7 @@ function celebrateJourneyEnd(){
     },250);
   }
   if(soundOn){ playChime(659.25); setTimeout(()=>playChime(880),200); }
-  setTimeout(()=>toast('100% — kaka menemukan semua yg kusimpan di sini. Terima kasih sudah sampai sejauh ini. ♡'),600);
+  setTimeout(()=>toast('100% — kaka menemukan semua yg kusimpan di sini. Terima kasih sudah sampai sejauh ini.'),600);
 }
 
 const dipBtn=$('#diplomaBtn');
@@ -670,10 +670,10 @@ function openLetterSequence(){
     lockScroll(true);
     letterOpened=true;
     $('#reopenBtn').hidden=false;
-    $('#bottleTap').textContent='Surat ini milikmu. ♡';
+    $('#bottleTap').textContent='Surat ini milikmu.';
     confetti.burst(innerWidth/2,innerHeight*.3,70);
     if(soundOn) playChime(523.25);
-    setTimeout(()=>toast('Surat ditemukan. Gulir dengan roda mouse untuk membaca seluruhnya. ♡'),400);
+    setTimeout(()=>toast('Surat ditemukan. Gulir dengan roda mouse untuk membaca seluruhnya.'),400);
     setTimeout(()=>{ letterBusy=false; },800);
   });
 }
@@ -885,7 +885,7 @@ if(FINE && !REDUCED){
 
 const BASE_TITLE=document.title;
 document.addEventListener('visibilitychange',()=>{
-  document.title = document.hidden ? '♡ Ada yg menunggumu kembali…' : BASE_TITLE;
+  document.title = document.hidden ? 'Ada yg menunggumu kembali…' : BASE_TITLE;
 });
 
 function trapTab(container,e){
