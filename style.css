@@ -381,7 +381,7 @@ article.chapter:nth-of-type(even) .ch-dot{left:calc(-3.4rem - 7px)}
 .lp-paper{position:relative;z-index:2;width:min(660px,94vw);max-height:80vh;overflow-y:auto;border-radius:14px;
   padding:clamp(1.6rem,4vw,3rem);
   --p-bg1:#F7F1E3; --p-bg2:#EEE4CB; --p-ink:#1D2B4F; --p-ink2:#243560;
-  --p-soft:#8A6B2F; --p-mute:#7A6A45; --p-line:rgba(228,194,122,.3); --p-heart:#C4744E;
+  --p-soft:#8A6B2F; --p-mute:#7A6A45; --p-line:rgba(228,194,122,.3);
   color:var(--p-ink);
   background:linear-gradient(var(--p-bg1),var(--p-bg2));
   box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px var(--p-line);
@@ -398,11 +398,11 @@ article.chapter:nth-of-type(even) .ch-dot{left:calc(-3.4rem - 7px)}
 #letterOverlay.show .lp-paper{transform:none;opacity:1;clip-path:inset(0 -1% 0 -1% round 14px)}
 #letterOverlay.theme-moonlight .lp-paper{
   --p-bg1:#101C40; --p-bg2:#0A1230; --p-ink:#F2EEE3; --p-ink2:#C7D2EE;
-  --p-soft:#E4C27A; --p-mute:#93A3CC; --p-line:rgba(228,194,122,.5); --p-heart:#E4C27A;
+  --p-soft:#E4C27A; --p-mute:#93A3CC; --p-line:rgba(228,194,122,.5);
   box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px var(--p-line),0 0 90px rgba(120,150,255,.22)}
 #letterOverlay.theme-dawn .lp-paper{
   --p-bg1:#FBF1EA; --p-bg2:#F2DFD2; --p-ink:#4A2E35; --p-ink2:#5D4048;
-  --p-soft:#B36A4C; --p-mute:#8C6B5E; --p-line:rgba(179,106,76,.4); --p-heart:#B36A4C;
+  --p-soft:#B36A4C; --p-mute:#8C6B5E; --p-line:rgba(179,106,76,.4);
   box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px var(--p-line),0 0 90px rgba(255,160,80,.22)}
 #letterOverlay.theme-moonlight .paper-close{background:rgba(228,194,122,.12);border-color:rgba(228,194,122,.45);color:#E4C27A}
 #letterOverlay.theme-moonlight .paper-close:hover{background:#E4C27A;color:#141A2E;border-color:#E4C27A}
@@ -424,7 +424,6 @@ article.chapter:nth-of-type(even) .ch-dot{left:calc(-3.4rem - 7px)}
 .lp-sign{margin-top:1.5rem;font-family:var(--serif);font-style:italic;font-size:1.12rem}
 .lp-from{margin-top:.35rem;font-family:var(--serif);font-style:italic;font-size:1.02rem;
   color:var(--p-ink);transition:color .55s ease}
-.lp-heart{color:var(--p-heart);transition:color .55s ease}
 .lp-ps{margin-top:.9rem;font-size:.8rem;color:var(--p-mute);font-style:italic;transition:color .55s ease}
 
 #toasts{position:fixed;right:1.2rem;bottom:1.2rem;z-index:120;display:flex;flex-direction:column;gap:.6rem}
