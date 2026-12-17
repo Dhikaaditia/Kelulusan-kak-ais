@@ -154,22 +154,35 @@ function setChip(mode){
   chip.textContent=L[mode]||mode;
   chip.hidden=false;
 }
+function getAudio(){
+  if(!audioEl){
+    audioEl=new Audio();
+    audioEl.preload='auto';
+    audioEl.loop=true;
+    audioEl.volume=clamp((CONFIG.music.volume??45)/100,0,1);
+    audioEl.addEventListener('error',()=>{
+      musicDead.file=true;
+      if(soundOn && activeMode==='file'){
+        toast('MP3 "'+MUSIC_FILE+'" tidak bisa dibaca. Cek: (1) file-nya ada, (2) namanya PERSIS seperti itu, (3) satu folder dengan file HTML ini.');
+        startMusic();
+      }
+    });
+    audioEl.src=MUSIC_FILE;
+  }
+  return audioEl;
+}
+if(MUSIC_FILE) getAudio();
 function tryStartFile(){
   try{
-    if(!audioEl){
-      audioEl=new Audio(MUSIC_FILE);
-      audioEl.loop=true;
-      audioEl.volume=clamp((CONFIG.music.volume??45)/100,0,1);
-      audioEl.addEventListener('error',()=>{
-        musicDead.file=true;
-        if(soundOn && activeMode==='file'){
-          toast('MP3 "'+MUSIC_FILE+'" tidak bisa dibaca. Cek: (1) file-nya ada, (2) namanya PERSIS seperti itu, (3) satu folder dengan file HTML ini.');
-          startMusic();
-        }
-      });
-    }
-    const p=audioEl.play();
-    if(p && p.catch) p.catch(()=>{
+    const p=getAudio().play();
+    if(p && p.catch) p.catch(err=>{
+      if(err && err.name==='AbortError') return;
+      if(err && err.name==='NotAllowedError'){
+        soundOn=false; activeMode=null; setChip(null);
+        const b=$('#soundBtn'); b.classList.remove('on'); b.setAttribute('aria-pressed','false');
+        toast('Browser memblokir suara. Ketuk tombol suara sekali lagi.');
+        return;
+      }
       musicDead.file=true;
       if(soundOn && activeMode==='file') startMusic();
     });
@@ -453,13 +466,12 @@ gateForm.addEventListener('submit',e=>{
     gateStatus.textContent='Segelnya mulai terbuka…'; gateErr.textContent='';
     unlockGate();
   }else{
-    gateErr.textContent='Kode rahasia belum tepat. Coba ingat-ingat tahun di tassel, ya.';
+    gateErr.textContent='Kode rahasia belum tepat. Coba ingat-ingat tahun kelulusan kaka, ya.';
     gateStatus.textContent='Menunggu kode rahasia…';
     gateForm.classList.remove('shake'); void gateForm.offsetWidth; gateForm.classList.add('shake');
     pinInput.select();
   }
 });
- $('#skipBtn').addEventListener('click',unlockGate);
 function unlockGate(){
   if(unlocked) return; unlocked=true;
   ensureAC();
