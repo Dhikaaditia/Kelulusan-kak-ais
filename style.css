@@ -145,6 +145,7 @@ section{padding:7rem 6vw;position:relative;z-index:2;scroll-margin-top:4.5rem}
   -webkit-text-fill-color:transparent;color:transparent;animation:shimmer 7s linear infinite}
 @keyframes shimmer{to{background-position:-220% 0}}
 .sec-desc{margin-top:1.1rem;color:var(--ink-dim);max-width:60ch;line-height:1.8}
+.sec-quote{margin:1.8rem auto 0;max-width:42ch;font-family:var(--serif);font-style:italic;font-weight:400;font-size:.98rem;line-height:1.7;color:var(--gold);text-align:center}
 
 #permukaan{min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:7rem 6vw 5.5rem}
 .hero-inner{position:relative;z-index:3;text-align:center;max-width:880px}
